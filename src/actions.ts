@@ -1,5 +1,14 @@
 import type ModuleInstance from './main.js'
 import {
+	AUDIO_MODE_LABELS,
+	DISPLAY_MODE_LABELS,
+	RESOLUTION_LABELS,
+	ROTATION_LABELS,
+	SPLICE_LAYOUT_LABELS,
+	SPLITTER_LAYOUT_LABELS,
+	peModeLabel,
+} from './labels.js'
+import {
 	choiceNumber,
 	inputNumber,
 	lcdCommand,
@@ -14,48 +23,12 @@ import {
 const inputs = [1, 2, 3, 4].map((value) => ({ id: value, label: `Input ${value}` }))
 const outputs = [1, 2, 3, 4].map((value) => ({ id: value, label: `Output ${value}` }))
 const scenes = Array.from({ length: 16 }, (_, index) => ({ id: index + 1, label: `Scene ${index + 1}` }))
-const numericChoices = (max: number) =>
-	Array.from({ length: max + 1 }, (_, value) => ({ id: value, label: String(value) }))
-const displayModes = [
-	{ id: 0, label: 'Splitter' },
-	{ id: 1, label: 'Splicer' },
-	{ id: 2, label: 'Seamless matrix' },
-	{ id: 3, label: 'Bypass matrix' },
-]
-const splitterLayouts = [
-	'Single input 1',
-	'Single input 2',
-	'Single input 3',
-	'Single input 4',
-	'Dual upper 1 / lower 2',
-	'Dual upper 1 / lower 2 (4:3)',
-	'Dual upper 3 / lower 4',
-	'Dual upper 3 / lower 4 (4:3)',
-	'Dual left 1 / right 2',
-	'Dual left 1 / right 2 (4:3)',
-	'Dual left 3 / right 4',
-	'Dual left 3 / right 4 (4:3)',
-	'Picture in picture 1 / 2',
-	'Picture in picture 2 / 1',
-	'Picture in picture 3 / 4',
-	'Picture in picture 4 / 3',
-	'Three equal',
-	'Main 1 / sub 2, 3, 4',
-	'Main 2 / sub 1, 3, 4',
-	'Main 3 / sub 1, 2, 4',
-	'Main 4 / sub 1, 2, 3',
-	'Four horizontal',
-	'Four equal',
-].map((label, id) => ({ id, label }))
-const spliceLayouts = ['1 × 1', '1 × 2', '2 × 1', '1 × 3', '3 × 1', '2 × 2', '1 × 4', '4 × 1'].map((label, id) => ({
-	id,
-	label,
-}))
-const resolutions = [
-	{ id: 0, label: '720p' },
-	{ id: 1, label: '1080p' },
-	{ id: 2, label: '4K30' },
-]
+const choices = (labels: readonly string[]) => labels.map((label, id) => ({ id, label }))
+const peChoices = Array.from({ length: 8 }, (_, id) => ({ id, label: peModeLabel(String(id)) }))
+const displayModes = choices(DISPLAY_MODE_LABELS)
+const splitterLayouts = choices(SPLITTER_LAYOUT_LABELS)
+const spliceLayouts = choices(SPLICE_LAYOUT_LABELS)
+const resolutions = choices(RESOLUTION_LABELS)
 
 export type ActionsSchema = {
 	switch_output: { options: { input: number; output: number } }
@@ -222,7 +195,7 @@ export function UpdateActions(self: ModuleInstance): void {
 			name: 'Set output PE mode',
 			options: [
 				{ id: 'output', type: 'dropdown', label: 'Output', choices: outputs, default: 1 },
-				{ id: 'mode', type: 'dropdown', label: 'PE mode', choices: numericChoices(7), default: 5 },
+				{ id: 'mode', type: 'dropdown', label: 'PE mode', choices: peChoices, default: 5 },
 			],
 			callback: async ({ options }) =>
 				self.execute(() => [`SetOutPE ${outputNumber(options.output)} ${choiceNumber(options.mode, 7, 'PE mode')}`]),
@@ -235,10 +208,7 @@ export function UpdateActions(self: ModuleInstance): void {
 					id: 'mode',
 					type: 'dropdown',
 					label: 'Audio mode',
-					choices: [
-						{ id: 0, label: 'HDMI' },
-						{ id: 1, label: 'Analog' },
-					],
+					choices: choices(AUDIO_MODE_LABELS),
 					default: 0,
 				},
 			],
@@ -278,12 +248,7 @@ export function UpdateActions(self: ModuleInstance): void {
 					id: 'rotation',
 					type: 'dropdown',
 					label: 'Rotation',
-					choices: [
-						{ id: 0, label: '0°' },
-						{ id: 1, label: '90°' },
-						{ id: 2, label: '180°' },
-						{ id: 3, label: '270°' },
-					],
+					choices: choices(ROTATION_LABELS),
 					default: 0,
 				},
 			],

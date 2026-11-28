@@ -5,7 +5,7 @@
 	"name": "MT-VIKI HD44LH",
 	"shortname": "HD44LH",
 	"description": "Control switching, scenes, display modes, audio, and LCD text on the HD44LH matrix",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"license": "MIT",
 	"repository": "git+https://github.com/bitfocus/companion-module-mt-viki-hd44lh.git",
 	"bugs": "https://github.com/bitfocus/companion-module-mt-viki-hd44lh/issues",

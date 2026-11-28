@@ -30,6 +30,8 @@ The manual also describes a separate RS-232 command set whose commands end in a 
 
 The module polls `GETSWS` and a bulk read every five seconds. Its bulk read includes `MatrixType`, `ServiceType`, `ServiceNum`, `DisplayMode`, `SplitterMode`, `SpliceMode`, `Resolution`, `RXRotate`, `SplitterAudsrc`, and `OutputNEnable`, `OutputNPE`, and `OutputNAudioMode` for outputs 1–4.
 
+Companion status variables translate the firmware codes to the web controller's labels. `GETSWS` values display as `Input N` (or `No input` for zero). `OutputNEnable` displays as `Closed (blanked)` for `0` and `Open` for `1`. Display mode, layouts, resolution, rotation, and audio mode use the mappings in the advance settings table below. `SplitterAudsrc` is zero-based and displays as `Input 1`–`Input 4`. The web controller does not name PE modes beyond their numeric indices; Companion displays `PE mode 0`–`PE mode 7`. Unknown codes display as `Unknown ... (code)`.
+
 The HTTP interface does not expose the currently recalled scene. The module's scene advance action remembers the last scene recalled through that Companion connection. Its first press recalls the configured first scene; subsequent presses advance and wrap within the configured range. A scene loop clears that remembered value.
 
 ## Switching commands

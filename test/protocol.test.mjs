@@ -7,6 +7,7 @@ import { MatrixClient } from '../dist/client.js'
 import { GetConfigFields, validConfig } from '../dist/config.js'
 import { UpdateFeedbacks } from '../dist/feedbacks.js'
 import { UpdatePresets } from '../dist/presets.js'
+import { statusVariableValues } from '../dist/variables.js'
 import {
 	lcdCommand,
 	parseNumberList,
@@ -31,6 +32,59 @@ test('connection configuration asks only for the matrix address', () => {
 	)
 	assert.equal(validConfig({ host: '10.0.0.57' }), true)
 	assert.equal(validConfig({ host: '' }), false)
+})
+
+test('status variables show the web controller meanings instead of raw numeric codes', () => {
+	const variables = statusVariableValues([2, 1, 4, 0], {
+		Output1Enable: '1',
+		Output2Enable: '0',
+		Output3Enable: '1',
+		Output4Enable: '1',
+		ServiceType: 'Matrix',
+		ServiceNum: 'Studio A',
+		DisplayMode: '2',
+		SplitterMode: '22',
+		SpliceMode: '5',
+		Resolution: '1',
+		RXRotate: '3',
+		SplitterAudsrc: '0',
+		Output1PE: '5',
+		Output2PE: '0',
+		Output3PE: '7',
+		Output4PE: '5',
+		Output1AudioMode: '0',
+		Output2AudioMode: '1',
+		Output3AudioMode: '0',
+		Output4AudioMode: '0',
+	})
+	assert.equal(variables.output_1_input, 'Input 2')
+	assert.equal(variables.output_4_input, 'No input')
+	assert.equal(variables.output_1_enabled, 'Open')
+	assert.equal(variables.output_2_enabled, 'Closed (blanked)')
+	assert.equal(variables.lcd_line_2, 'Studio A')
+	assert.equal(variables.display_mode, 'Seamless matrix')
+	assert.equal(variables.splitter_mode, 'Four equal')
+	assert.equal(variables.splice_mode, '2 × 2')
+	assert.equal(variables.resolution, '1080p')
+	assert.equal(variables.rotation, '270°')
+	assert.equal(variables.splitter_audio_input, 'Input 1')
+	assert.equal(variables.output_1_pe, 'PE mode 5')
+	assert.equal(variables.output_2_pe, 'PE mode 0')
+	assert.equal(variables.output_1_audio_mode, 'HDMI')
+	assert.equal(variables.output_2_audio_mode, 'Analog')
+})
+
+test('unknown status codes are visible as unknown values', () => {
+	const variables = statusVariableValues([0, 1, 2, 3], {
+		Output1Enable: '9',
+		DisplayMode: '9',
+		SplitterAudsrc: '9',
+		Output1PE: '9',
+	})
+	assert.equal(variables.output_1_enabled, 'Unknown output state (9)')
+	assert.equal(variables.display_mode, 'Unknown display mode (9)')
+	assert.equal(variables.splitter_audio_input, 'Unknown input (9)')
+	assert.equal(variables.output_1_pe, 'Unknown PE mode (9)')
 })
 
 test('both route actions select their named end first and send the same route', async () => {

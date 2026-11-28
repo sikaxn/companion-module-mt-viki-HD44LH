@@ -16,6 +16,10 @@ Recall and save scenes 1–16. A timed scene loop accepts comma-separated scene 
 
 The actions cover output PE and audio mode, display mode, splitter and splice layouts, output resolution, splitter rotation and audio source, and splice output mirror. Splitter-specific actions apply in splitter mode, while splice-specific actions apply in splicer mode.
 
+## Variables
+
+Status variables show names from the web controller: `Input 1`–`Input 4`, `Open` or `Closed (blanked)`, display and layout names, resolution, rotation, and audio source names. The web controller provides only numbered PE selections, so those appear as `PE mode 0`–`PE mode 7`. The last scene variable shows `Scene N` after Companion recalls a scene.
+
 ## Custom LCD text
 
 Set one or both display lines with up to 16 printable ASCII characters each. Companion variables can be used in the text fields. The web page's six-digit prompt is a page-side check; these actions use the matrix's authenticated command interface.

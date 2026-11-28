@@ -10,6 +10,8 @@ This is a Bitfocus Companion module for the MT-VIKI HD44LH 4×4 HDMI matrix. It 
 
 The module polls the device every five seconds for routing, output state, display settings, audio settings, and both LCD lines. It exposes route, output enabled, and display mode feedbacks.
 
+Status variables use the web controller's labels. For example, a route shows `Input 2`, an output state shows `Open` or `Closed (blanked)`, and display mode shows `Seamless matrix` instead of a numeric code. The web controller names PE selections only by number, so those variables show `PE mode 0` through `PE mode 7`. An unrecognized device code appears as `Unknown ... (code)`.
+
 ## Actions
 
 - Route a single pair from either direction: **Send input X to output Y** or **Set output X to input Y**. Both actions make the same connection; choose the one that matches how you think about the button. There are matching input-facing and output-facing preset groups, plus an **All Outputs** group with buttons for inputs 1–4. The **Output Blanking** group has Blank and Unblank buttons for each output. You can also send one input to several outputs or set 1:1 routing. For bulk routing, enter an expression such as `1>2,3,4; 2>1` in the **Switch using routing expression** action. `->` and line breaks are also accepted. Each output may appear only once; outputs not listed are unchanged.
